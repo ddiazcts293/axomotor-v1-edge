@@ -1,0 +1,50 @@
+﻿@page "/positions"
+@using AxoMotor.Edge.Data
+@using AxoMotor.Edge.Services
+@inject PositionService PositionService
+@inject TripService TripService
+@attribute [StreamRendering]
+
+<PageTitle>Positions</PageTitle>
+
+<h1>Positions</h1>
+
+<p>This component demonstrates showing data.</p>
+
+@if (positions == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Datetime</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+                <th>Speed</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var position in positions)
+            {
+                <tr>
+                    <td>@position.RegisteredAt.ToString()</td>
+                    <td>@position.Latitude</td>
+                    <td>@position.Longitude</td>
+                    <td>@position.Speed</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private Position[]? positions;
+
+    protected override async Task OnInitializedAsync()
+    {
+        positions = await PositionService.GetPositionsAsync();
+    }
+}
