@@ -35,8 +35,7 @@ public class AxoMotorContext(DbContextOptions options) : DbContext(options)
                 .HasMaxLength(16);
 
             entity.Property(e => e.Type)
-                .HasConversion<string>()
-                .HasColumnType(AxoMotorExtensions.GetMySqlEnumString<DeviceType>());
+                .HasConversion<string>();
             entity.Property(e => e.BatteryLevel);
             entity.Property(e => e.IsActive)
                 .HasColumnType("tinyint(1)")
@@ -75,8 +74,7 @@ public class AxoMotorContext(DbContextOptions options) : DbContext(options)
             entity.HasIndex(e => e.DriverUId);
 
             entity.Property(e => e.Status)
-                .HasConversion<string>()
-                .HasColumnType(AxoMotorExtensions.GetMySqlEnumString<TripStatus>());
+                .HasConversion<string>();
             entity.Property(e => e.CreatedAt)
                 .HasColumnType("timestamp")
                 .HasDefaultValueSql("CURRENT_TIMESTAMP")
@@ -168,8 +166,7 @@ public class AxoMotorContext(DbContextOptions options) : DbContext(options)
             entity.HasIndex(e => e.PositionId);
 
             entity.Property(e => e.Code)
-                .HasConversion<string>()
-                .HasColumnType(AxoMotorExtensions.GetMySqlEnumString<EventCode>());
+                .HasConversion<string>();
             entity.Property(e => e.WasCopied)
                 .HasColumnType("tinyint(1)")
                 .HasDefaultValue(false);
@@ -192,8 +189,7 @@ public class AxoMotorContext(DbContextOptions options) : DbContext(options)
             entity.Property(e => e.FileUrl)
                 .HasMaxLength(250);
             entity.Property(e => e.Quality)
-                .HasConversion<string>()
-                .HasColumnType(AxoMotorExtensions.GetMySqlEnumString<VideoQuality>());
+                .HasConversion<string>();
             entity.Property(e => e.TotalDuration)
                 .HasColumnType("time");
 

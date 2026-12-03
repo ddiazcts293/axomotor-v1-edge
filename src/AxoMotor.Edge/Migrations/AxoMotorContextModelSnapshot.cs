@@ -55,7 +55,7 @@ namespace AxoMotor.Edge.Migrations
 
                     b.Property<string>("Type")
                         .IsRequired()
-                        .HasColumnType("enum('Hub', 'Camera', 'Sensor')");
+                        .HasColumnType("longtext");
 
                     b.Property<DateTimeOffset?>("UpdatedAt")
                         .ValueGeneratedOnUpdate()
@@ -83,7 +83,7 @@ namespace AxoMotor.Edge.Migrations
 
                     b.Property<string>("Code")
                         .IsRequired()
-                        .HasColumnType("enum('DeviceReset', 'DeviceDisconnected', 'VideoRecordingStopped', 'VideoRecordingStarted', 'CameraFailure', 'BatteryLevelUpdated', 'CriticalBatteryLevel', 'StorageFull', 'StorageFailure', 'ImpactDetected', 'MinorShockDetected', 'HarshAcceleration', 'HarshBraking', 'HarshCornering', 'GpsSignalLost', 'GpsSignalRestored', 'MobileDataLost', 'MobileDataRestored', 'TamperingDetected', 'AdminAccessRegistered', 'DriverAccessRegistered')");
+                        .HasColumnType("longtext");
 
                     b.Property<long>("DeviceId")
                         .HasColumnType("bigint");
@@ -220,7 +220,7 @@ namespace AxoMotor.Edge.Migrations
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .HasColumnType("enum('Planned', 'Delayed', 'OnRoute', 'AtBase', 'Stopped', 'Finished', 'Cancelled', 'Aborted', 'GpsSignalLost')");
+                        .HasColumnType("longtext");
 
                     b.HasKey("TripUId")
                         .HasName("PRIMARY");
@@ -251,7 +251,7 @@ namespace AxoMotor.Edge.Migrations
 
                     b.Property<string>("Quality")
                         .IsRequired()
-                        .HasColumnType("enum('SD', 'HD', 'UHD')");
+                        .HasColumnType("longtext");
 
                     b.Property<TimeSpan>("TotalDuration")
                         .HasColumnType("time");
