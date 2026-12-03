@@ -45,7 +45,7 @@ public class GeolocationService(
             TripUId = state.TripUId,
             Latitude = 32 + (decimal)random.NextSingle(),
             Longitude = -116 - (decimal)random.NextSingle(),
-            Speed = random.Next(0, 100)
+            Speed = random.Next(0, 100) + (decimal)random.NextSingle()
         };
     }
 }

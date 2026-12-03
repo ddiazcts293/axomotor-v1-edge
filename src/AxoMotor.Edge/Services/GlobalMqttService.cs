@@ -23,7 +23,7 @@ public class GlobalMqttService(
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        string baseTopic = $"axomotor/v1/vehicle/{state.VehicleUId}";
+        string baseTopic = $"axomotor/v1/vehicles/{state.VehicleUId}";
 
         await _client.ConnectAsync(stoppingToken);
         await _client.SubscribeAsync<CommandMessage>(
@@ -66,7 +66,7 @@ public class GlobalMqttService(
                 }
             }
 
-            await Task.Delay(10, stoppingToken);
+            await Task.Delay(100, stoppingToken);
         }
     }
 
